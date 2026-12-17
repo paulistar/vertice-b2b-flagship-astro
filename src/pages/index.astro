@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  siteMeta,
+  practicePillars,
+  engagements,
+  methodologySteps,
+  faqs,
+} from '../data/vertice';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${siteMeta.brand} | B2B Strategy & Systems`}
+  description={siteMeta.description}
+  jsonLd={faqJsonLd}
+>
+  <section class="v-hero">
+    <div class="v-wrap v-hero-grid">
+      <div>
+        <p class="v-eyebrow">B2B Strategy & Systems Engineering</p>
+        <h1 class="v-h1">Clarity at executive scale, engineered into production.</h1>
+        <p class="v-hero-lead">
+          {siteMeta.brand} pairs capital-allocation strategy with hardened software delivery so mid-market and enterprise operators ship faster without accumulating architectural debt.
+        </p>
+        <div class="v-hero-actions">
+          <a href="#engagements" class="v-btn">Explore Engagements</a>
+          <a href="#methodology" class="v-btn v-btn--ghost">Read Method</a>
+        </div>
+      </div>
+
+      <div class="v-hero-diagram" aria-hidden="true">
+        <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="418" height="338" rx="4" stroke="currentColor" stroke-opacity="0.22" />
+          <line x1="40" y1="90" x2="380" y2="90" stroke="currentColor" stroke-opacity="0.16" />
+          <line x1="40" y1="170" x2="380" y2="170" stroke="currentColor" stroke-opacity="0.16" />
+          <line x1="40" y1="250" x2="380" y2="250" stroke="currentColor" stroke-opacity="0.16" />
+          <rect x="44" y="54" width="110" height="52" rx="2" fill="var(--v-accent)" fill-opacity="0.18" stroke="var(--v-accent)" />
+          <rect x="155" y="144" width="110" height="52" rx="2" stroke="currentColor" stroke-opacity="0.55" />
+          <rect x="266" y="224" width="110" height="52" rx="2" stroke="var(--v-accent)" />
+          <path d="M99 106V170H155" stroke="var(--v-accent)" stroke-width="1.5" />
+          <path d="M210 196V250H266" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5" />
+          <circle cx="99" cy="80" r="5" fill="var(--v-accent)" />
+          <circle cx="210" cy="170" r="5" fill="currentColor" />
+          <circle cx="321" cy="250" r="5" fill="var(--v-accent)" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars" class="v-section">
+    <div class="v-wrap">
+      <div class="v-sec-head" data-reveal>
+        <p class="v-eyebrow">Practice Pillars</p>
+        <h2 class="v-h2">Four integrated disciplines, one accountable roadmap.</h2>
+      </div>
+      <div class="v-grid-2">
+        {practicePillars.map((pillar) => (
+          <article class="v-card" data-reveal>
+            <span class="v-card-code">{pillar.code}</span>
+            <h3 class="v-h3">{pillar.title}</h3>
+            <p class="v-card-body">{pillar.summary}</p>
+            <ul class="v-list">
+              {pillar.deliverables.map((d) => <li>{d}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="engagements" class="v-section v-surface">
+    <div class="v-wrap">
+      <div class="v-sec-head" data-reveal>
+        <p class="v-eyebrow">Selected Engagements</p>
+        <h2 class="v-h2">Measured outcomes across complex B2B operations.</h2>
+      </div>
+      <div class="v-grid-3">
+        {engagements.map((item) => (
+          <article class="v-case" data-reveal>
+            <p class="v-case-sector">{item.sector}</p>
+            <h3 class="v-h3">{item.clientLabel}</h3>
+            <p class="v-case-challenge">{item.challenge}</p>
+            <p class="v-case-metric">{item.outcomeMetric}</p>
+            <p class="v-case-arch">{item.architectureNote}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="methodology" class="v-section">
+    <div class="v-wrap">
+      <div class="v-sec-head" data-reveal>
+        <p class="v-eyebrow">Execution Method</p>
+        <h2 class="v-h2">From forensic baseline to internal ownership.</h2>
+      </div>
+      <div class="v-grid-4">
+        {methodologySteps.map((m) => (
+          <div class="v-step" data-reveal>
+            <span class="v-step-num">{m.step}</span>
+            <h3 class="v-h3">{m.title}</h3>
+            <p class="v-card-body">{m.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="v-section v-surface">
+    <div class="v-wrap v-faq-wrap">
+      <div class="v-sec-head" data-reveal>
+        <p class="v-eyebrow">Questions</p>
+        <h2 class="v-h2">Governance, architecture, and delivery terms.</h2>
+      </div>
+      <div class="v-faq-list">
+        {faqs.map((item) => (
+          <details class="v-faq-item" data-reveal>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="v-section v-cta-sec">
+    <div class="v-wrap v-cta-box" data-reveal>
+      <div>
+        <p class="v-eyebrow">Initiate Review</p>
+        <h2 class="v-h2">Request a 14-day Diagnostic Baseline.</h2>
+      </div>
+      <a href={`mailto:${siteMeta.email}`} class="v-btn">{siteMeta.email}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .v-hero {
+    background: var(--v-hero-bg);
+    color: var(--v-hero-ink);
+    padding-block: clamp(64px, 9vw, 128px);
+  }
+  .v-hero .v-eyebrow {
+    color: var(--v-hero-ink);
+    opacity: 0.88;
+  }
+  .v-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .v-hero-lead {
+    margin: 22px 0 30px;
+    max-width: 56ch;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    color: var(--v-hero-mute);
+  }
+  .v-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .v-hero-diagram svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    color: var(--v-hero-ink);
+  }
+  .v-sec-head {
+    margin-bottom: 40px;
+    max-width: 68ch;
+  }
+  .v-surface {
+    background: var(--v-surface);
+  }
+  .v-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .v-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .v-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .v-card, .v-case, .v-step {
+    padding: 28px;
+    border: 1px solid var(--v-line);
+    border-radius: var(--v-radius);
+    background: var(--v-bg);
+  }
+  .v-card-code, .v-step-num {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--v-accent);
+    margin-bottom: 10px;
+  }
+  .v-card-body {
+    margin: 12px 0 0;
+    color: var(--v-ink-soft);
+    font-size: 0.95rem;
+  }
+  .v-list {
+    margin: 18px 0 0;
+    padding-left: 18px;
+    color: var(--v-ink-mute);
+    font-size: 0.88rem;
+  }
+  .v-list li + li {
+    margin-top: 6px;
+  }
+  .v-case-sector {
+    margin: 0 0 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--v-ink-mute);
+  }
+  .v-case-challenge {
+    margin: 12px 0;
+    font-size: 0.92rem;
+    color: var(--v-ink-soft);
+  }
+  .v-case-metric {
+    margin: 0 0 10px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--v-accent);
+  }
+  .v-case-arch {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--v-ink-mute);
+  }
+  .v-faq-list {
+    display: grid;
+    gap: 12px;
+  }
+  .v-faq-item {
+    border: 1px solid var(--v-line);
+    border-radius: var(--v-radius);
+    background: var(--v-bg);
+    padding: 18px 22px;
+  }
+  .v-faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .v-faq-item p {
+    margin: 12px 0 0;
+    color: var(--v-ink-soft);
+    font-size: 0.94rem;
+  }
+  .v-cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  @media (max-width: 960px) {
+    .v-hero-grid, .v-grid-3, .v-grid-4 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 680px) {
+    .v-hero-grid, .v-grid-2, .v-grid-3, .v-grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

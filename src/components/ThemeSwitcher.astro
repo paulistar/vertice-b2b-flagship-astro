@@ -1,0 +1,106 @@
+---
+const themes = [
+  { id: 'editorial', label: 'Editorial Light', short: 'Editorial' },
+  { id: 'swiss', label: 'Swiss Grid', short: 'Swiss' },
+  { id: 'midnight', label: 'Midnight Executive', short: 'Midnight' },
+] as const;
+---
+
+<div class="v-theme-bar" role="group" aria-label="Theme selector">
+  <span class="v-theme-label">Theme</span>
+  <div class="v-theme-pills">
+    {themes.map((t) => (
+      <button
+        type="button"
+        class="v-theme-btn"
+        data-theme-pick={t.id}
+        aria-pressed="false"
+        title={t.label}
+      >
+        {t.short}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var VALID = ['editorial', 'swiss', 'midnight'];
+    var KEY = 'vertice-theme';
+
+    function syncButtons(active) {
+      var btns = document.querySelectorAll('[data-theme-pick]');
+      btns.forEach(function (btn) {
+        var isMatch = btn.getAttribute('data-theme-pick') === active;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+    }
+
+    function applyTheme(next, updateUrl) {
+      if (VALID.indexOf(next) === -1) next = 'editorial';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      if (updateUrl) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('theme', next);
+        window.history.replaceState({}, '', url.toString());
+      }
+      syncButtons(next);
+    }
+
+    var current = document.documentElement.getAttribute('data-theme') || 'editorial';
+    syncButtons(current);
+
+    document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var picked = btn.getAttribute('data-theme-pick') || 'editorial';
+        applyTheme(picked, true);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .v-theme-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border: 1px solid var(--v-line-strong);
+    border-radius: var(--v-radius);
+    background: var(--v-surface);
+  }
+  .v-theme-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--v-ink-mute);
+    padding-left: 4px;
+  }
+  .v-theme-pills {
+    display: flex;
+    gap: 4px;
+  }
+  .v-theme-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--v-ink-soft);
+    font-family: var(--v-font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--v-radius);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .v-theme-btn:hover {
+    color: var(--v-ink);
+    border-color: var(--v-line-strong);
+  }
+  .v-theme-btn[aria-pressed="true"] {
+    background: var(--v-accent);
+    color: var(--v-accent-ink);
+  }
+</style>

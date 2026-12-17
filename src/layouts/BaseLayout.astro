@@ -1,0 +1,196 @@
+---
+import '../styles/tokens.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { siteMeta } from '../data/vertice';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = `${siteMeta.brand} | ${siteMeta.shortName}`,
+  description = siteMeta.description,
+  jsonLd,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site ?? siteMeta.domain).href;
+
+const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID || '';
+const linkedinPartnerId = import.meta.env.PUBLIC_LINKEDIN_PARTNER_ID || '';
+const hasTracking = Boolean(gtmId || metaPixelId || linkedinPartnerId);
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteMeta.brand,
+  description: siteMeta.description,
+  url: siteMeta.domain,
+  email: siteMeta.email,
+  areaServed: 'Global',
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="editorial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteMeta.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      /* Resolve theme before first paint: ?theme= -> localStorage -> editorial */
+      (function () {
+        var VALID = ['editorial', 'swiss', 'midnight'];
+        var q = (new URLSearchParams(location.search).get('theme') || '').toLowerCase();
+        var s = null;
+        try { s = localStorage.getItem('vertice-theme'); } catch (e) {}
+        var t = VALID.indexOf(q) !== -1 ? q : (VALID.indexOf(s || '') !== -1 ? s : 'editorial');
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('vertice-theme', t); } catch (e) {}
+
+        var isStatic = /(?:\?|&)static=1(?:&|$)/.test(location.search);
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (isStatic || reduced) {
+          document.documentElement.classList.add('is-static');
+        } else {
+          document.documentElement.classList.add('js-anim');
+          setTimeout(function () {
+            document.documentElement.classList.remove('js-anim');
+          }, 3000);
+        }
+      })();
+    </script>
+
+    <script is:inline define:vars={{ gtmId, metaPixelId, linkedinPartnerId, hasTracking }}>
+      /* Conditional Consent Mode v2: defaults to denied, no hardcoded GTM IDs. */
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = window.gtag || gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+
+      function appendScript(src) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = src;
+        document.head.appendChild(s);
+      }
+
+      window.verticeGrantConsent = function () {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
+        });
+        window.dataLayer.push({ event: 'consent_granted' });
+
+        if (!hasTracking || window.__verticeScriptsLoaded) return;
+        window.__verticeScriptsLoaded = true;
+        if (gtmId) {
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          appendScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId));
+        }
+        if (metaPixelId) {
+          appendScript('https://connect.facebook.net/en_US/fbevents.js');
+        }
+        if (linkedinPartnerId) {
+          window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+          window._linkedin_data_partner_ids.push(linkedinPartnerId);
+          appendScript('https://snap.licdn.com/li.lms-analytics/insight.min.js');
+        }
+      };
+
+      window.verticeRevokeConsent = function () {
+        gtag('consent', 'update', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+        });
+        window.dataLayer.push({ event: 'consent_revoked' });
+      };
+
+      var savedConsent = null;
+      try { savedConsent = localStorage.getItem('vertice-consent'); } catch (e) {}
+      if (savedConsent === 'granted') {
+        window.verticeGrantConsent();
+      }
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      const isStatic = document.documentElement.classList.contains('is-static');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!isStatic && !reduced) {
+        gsap.registerPlugin(ScrollTrigger);
+        const targets = gsap.utils.toArray<HTMLElement>('[data-reveal]');
+        targets.forEach((el, index) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              delay: Math.min(index * 0.04, 0.2),
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
+      } else {
+        document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+      }
+    </script>
+  </body>
+</html>

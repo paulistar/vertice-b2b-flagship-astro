@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteMeta } from '../data/vertice';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${siteMeta.brand}`}
+  description="Privacy, data minimization, and Consent Mode v2 disclosure for Vertice Strategy & Systems."
+>
+  <section class="v-section">
+    <div class="v-wrap v-legal">
+      <p class="v-eyebrow">Legal & Privacy</p>
+      <h1 class="v-h1">Privacy Policy</h1>
+      <p class="v-lead">
+        {siteMeta.brand} operates under strict data minimization principles aligned with LGPD and GDPR.
+      </p>
+
+      <h2 class="v-h3">1. Consent Mode v2 Default State</h2>
+      <p>
+        All advertising and analytics storage flags (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, and <code>analytics_storage</code>) default to <code>denied</code> on page load. Optional scripts are never loaded unless explicitly configured via environment variables and consented to by the visitor.
+      </p>
+
+      <h2 class="v-h3">2. Local Preferences</h2>
+      <p>
+        Theme selection (<code>vertice-theme</code>) and consent choice (<code>vertice-consent</code>) are stored strictly in browser <code>localStorage</code> and are never transmitted to third-party brokers.
+      </p>
+
+      <h2 class="v-h3">3. Contact</h2>
+      <p>
+        Privacy inquiries may be directed to <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .v-legal {
+    max-width: 72ch;
+  }
+  .v-legal h2 {
+    margin-top: 32px;
+    margin-bottom: 10px;
+  }
+  .v-legal p {
+    color: var(--v-ink-soft);
+  }
+  .v-legal a {
+    color: var(--v-accent);
+  }
+</style>

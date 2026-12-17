@@ -1,0 +1,19 @@
+{
+  "name": "vertice-b2b-flagship-astro",
+  "version": "1.0.0",
+  "description": "Clean-room Astro 5 B2B flagship showcase with 3-theme live switcher, GSAP motion with reduced-motion support, Consent Mode v2, JSON-LD, and Nginx hardening.",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.18.2",
+    "gsap": "^3.13.0",
+    "typescript": "^5.8.3"
+  }
+}

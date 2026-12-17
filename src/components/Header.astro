@@ -1,0 +1,78 @@
+---
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import { siteMeta } from '../data/vertice';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = `${base}/`;
+---
+
+<header class="v-header">
+  <div class="v-wrap v-header-inner">
+    <a href={homeHref} class="v-brand" aria-label={siteMeta.brand}>
+      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="4" fill="currentColor" fill-opacity="0.08" />
+        <path d="M16 18L32 48L48 18" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" />
+        <circle cx="32" cy="18" r="4" fill="var(--v-accent)" />
+      </svg>
+      <span>{siteMeta.shortName}</span>
+    </a>
+
+    <nav class="v-nav" aria-label="Primary navigation">
+      <a href={`${homeHref}#pillars`}>Capabilities</a>
+      <a href={`${homeHref}#engagements`}>Engagements</a>
+      <a href={`${homeHref}#methodology`}>Method</a>
+      <a href={`${homeHref}#faq`}>FAQ</a>
+    </nav>
+
+    <ThemeSwitcher />
+  </div>
+</header>
+
+<style>
+  .v-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--v-bg);
+    border-bottom: 1px solid var(--v-line);
+  }
+  .v-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 70px;
+    padding-block: 10px;
+  }
+  .v-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--v-ink);
+    text-decoration: none;
+    font-family: var(--v-font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .v-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .v-nav a {
+    color: var(--v-ink-soft);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .v-nav a:hover {
+    color: var(--v-accent);
+  }
+  @media (max-width: 760px) {
+    .v-nav {
+      display: none;
+    }
+  }
+</style>

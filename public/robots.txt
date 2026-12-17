@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Example sitemap directive (update domain for production)
+# Sitemap: https://verticestrategy.example/sitemap.xml

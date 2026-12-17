@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteMeta } from '../data/vertice';
+---
+
+<BaseLayout
+  title={`Terms of Use | ${siteMeta.brand}`}
+  description="Terms of use and open-source reference notice for Vertice Strategy & Systems."
+>
+  <section class="v-section">
+    <div class="v-wrap v-legal">
+      <p class="v-eyebrow">Legal & Governance</p>
+      <h1 class="v-h1">Terms of Use</h1>
+      <p class="v-lead">
+        This repository and site serve as an open-source B2B editorial reference architecture under the MIT License.
+      </p>
+
+      <h2 class="v-h3">1. Reference Purpose</h2>
+      <p>
+        All company names, case metrics, and advisory profiles presented on this showcase are fictional demonstrations of layout, typography, theme switching, and security hardening patterns.
+      </p>
+
+      <h2 class="v-h3">2. Security & Acceptable Use</h2>
+      <p>
+        Production deployments should pair this static output with the reference Nginx hardening configuration in <code>deploy/nginx-hardening.conf</code> or equivalent edge headers.
+      </p>
+
+      <h2 class="v-h3">3. Contact</h2>
+      <p>
+        Questions regarding these terms can be sent to <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .v-legal {
+    max-width: 72ch;
+  }
+  .v-legal h2 {
+    margin-top: 32px;
+    margin-bottom: 10px;
+  }
+  .v-legal p {
+    color: var(--v-ink-soft);
+  }
+  .v-legal a {
+    color: var(--v-accent);
+  }
+</style>

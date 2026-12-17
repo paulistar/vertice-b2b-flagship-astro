@@ -1,0 +1,75 @@
+---
+import { siteMeta } from '../data/vertice';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<footer class="v-footer">
+  <div class="v-wrap v-footer-inner">
+    <div>
+      <p class="v-footer-brand">{siteMeta.brand}</p>
+      <p class="v-footer-note">{siteMeta.location} | {siteMeta.email}</p>
+    </div>
+    <div class="v-footer-links">
+      <a href={`${base}/privacy`}>Privacy Policy</a>
+      <a href={`${base}/terms`}>Terms of Use</a>
+      <a href={`${base}/llms.txt`}>llms.txt</a>
+      <button type="button" class="v-footer-consent-btn" onclick="window.verticeOpenConsent && window.verticeOpenConsent()">
+        Cookie Preferences
+      </button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .v-footer {
+    border-top: 1px solid var(--v-line);
+    padding-block: 40px;
+    background: var(--v-surface);
+  }
+  .v-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .v-footer-brand {
+    margin: 0 0 4px;
+    font-family: var(--v-font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .v-footer-note {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--v-ink-mute);
+  }
+  .v-footer-links {
+    display: flex;
+    gap: 20px;
+  }
+  .v-footer-links a {
+    color: var(--v-ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .v-footer-links a:hover {
+    color: var(--v-accent);
+    text-decoration: underline;
+  }
+  .v-footer-consent-btn {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--v-font-sans);
+    font-size: 0.85rem;
+    color: var(--v-ink-soft);
+    cursor: pointer;
+  }
+  .v-footer-consent-btn:hover {
+    color: var(--v-accent);
+    text-decoration: underline;
+  }
+</style>

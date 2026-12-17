@@ -1,0 +1,16 @@
+# Vertice Strategy & Systems
+
+> B2B strategic consulting and systems engineering practice. Vertice aligns executive decision architecture, operational telemetry, and resilient software delivery for mid-market and enterprise organizations.
+
+## Core Capabilities
+
+- Decision Architecture: diagnostic frameworks, capital allocation models, and executive operating cadences.
+- Systems Engineering: modular web platforms, deterministic pipelines, and zero-trust infrastructure hardening.
+- Revenue Operations: first-party attribution, privacy-first consent engineering, and funnel instrumentation.
+- Capability Transfer: embedded playbooks and technical enablement so teams own their systems long term.
+
+## Key Pages
+
+- Home (/): practice overview, live architecture diagram, selected engagements, methodology, and FAQ.
+- Privacy Policy (/privacy): LGPD/GDPR data minimization and Consent Mode v2 disclosure.
+- Terms of Use (/terms): intellectual property, acceptable use, and service terms.
