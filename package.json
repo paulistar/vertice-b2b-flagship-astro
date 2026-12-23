@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
     "astro": "^5.18.2",
     "gsap": "^3.13.0",
     "typescript": "^5.8.3"

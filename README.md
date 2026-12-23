@@ -6,7 +6,7 @@ Clean-room B2B editorial showcase built with **Astro 5**, **TypeScript**, and **
 
 - **3-Theme Live System (`Editorial Light`, `Swiss Grid`, `Midnight Executive`)**: Persisted via `?theme=` query parameter and `localStorage`, resolved synchronously in `<head>` before first paint.
 - **Accessible Motion (`GSAP` + `ScrollTrigger`)**: Automatically bypasses animations when `prefers-reduced-motion: reduce` or `?static=1` is active, with a 3-second fail-safe reveal.
-- **Conditional Consent Mode v2**: Defaults all consent signals to `denied`. No hardcoded GTM or pixel IDs; tracking initializes only when `PUBLIC_GTM_ID`, `PUBLIC_META_PIXEL_ID`, or `PUBLIC_LINKEDIN_PARTNER_ID` are provided and consent is granted.
+- **Conditional Consent Mode v2 & Self-Hosted Fonts**: Defaults all consent signals to `denied` and bundles `@fontsource/instrument-sans` + `@fontsource/newsreader` locally so zero third-party IP leaks occur before consent. Tracking initializes only when `PUBLIC_GTM_ID`, `PUBLIC_META_PIXEL_ID`, or `PUBLIC_LINKEDIN_PARTNER_ID` are provided and consent is granted.
 - **SEO & AI Discovery**: `Organization` and `FAQPage` JSON-LD schemas, canonical URLs, `public/robots.txt`, and `public/llms.txt`.
 - **Production Edge Hardening**: Reference `deploy/nginx-hardening.conf` with HSTS, CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 - **GitHub Pages Ready**: `astro.config.mjs` reads `GITHUB_PAGES_BASE` (default `/`) and `SITE_URL`, paired with `.github/workflows/deploy-pages.yml`.
