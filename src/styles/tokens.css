@@ -176,3 +176,11 @@ html.is-static [data-reveal] * {
   transform: none !important;
   transition: none !important;
 }
+
+@media print {
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

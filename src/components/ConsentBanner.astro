@@ -21,6 +21,22 @@ const privacyHref = `${base}/privacy`;
     var KEY = 'vertice-consent';
     var banner = document.getElementById('v-consent-banner');
     if (!banner) return;
+    var lastOpener = null;
+
+    function focusFirstControl() {
+      var firstBtn = banner.querySelector('button');
+      if (firstBtn && typeof firstBtn.focus === 'function') {
+        firstBtn.focus();
+      }
+    }
+
+    function closeBanner() {
+      banner.hidden = true;
+      if (lastOpener && typeof lastOpener.focus === 'function') {
+        lastOpener.focus();
+      }
+      lastOpener = null;
+    }
 
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
@@ -28,9 +44,23 @@ const privacyHref = `${base}/privacy`;
       banner.hidden = false;
     }
 
-    window.verticeOpenConsent = function () {
+    window.verticeOpenConsent = function (opener) {
+      lastOpener = opener || document.activeElement;
       banner.hidden = false;
+      focusFirstControl();
     };
+
+    document.querySelectorAll('[data-open-consent]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        window.verticeOpenConsent(trigger);
+      });
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !banner.hidden) {
+        closeBanner();
+      }
+    });
 
     banner.querySelectorAll('[data-consent-action]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -41,7 +71,7 @@ const privacyHref = `${base}/privacy`;
         } else if (choice === 'denied' && typeof window.verticeRevokeConsent === 'function') {
           window.verticeRevokeConsent();
         }
-        banner.hidden = true;
+        closeBanner();
       });
     });
   })();

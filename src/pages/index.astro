@@ -265,9 +265,27 @@ const faqJsonLd = {
     padding: 18px 22px;
   }
   .v-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     font-weight: 600;
     cursor: pointer;
     list-style: none;
+  }
+  .v-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .v-faq-item summary::after {
+    content: '+';
+    font-family: var(--v-font-sans);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--v-accent);
+    flex-shrink: 0;
+  }
+  .v-faq-item[open] summary::after {
+    content: '-';
   }
   .v-faq-item p {
     margin: 12px 0 0;

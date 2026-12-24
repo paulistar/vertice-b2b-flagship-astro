@@ -32,12 +32,14 @@ const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID || '';
 const linkedinPartnerId = import.meta.env.PUBLIC_LINKEDIN_PARTNER_ID || '';
 const hasTracking = Boolean(gtmId || metaPixelId || linkedinPartnerId);
 
+const serializeJsonLd = (payload: unknown) => JSON.stringify(payload).replace(/</g, '\\u003c');
+
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: siteMeta.brand,
   description: siteMeta.description,
-  url: siteMeta.domain,
+  url: new URL(import.meta.env.BASE_URL, Astro.site ?? siteMeta.domain).href,
   email: siteMeta.email,
   areaServed: 'Global',
 };
@@ -112,16 +114,36 @@ const orgLd = {
         });
         window.dataLayer.push({ event: 'consent_granted' });
 
-        if (!hasTracking || window.__verticeScriptsLoaded) return;
+        if (!hasTracking) return;
+        if (window.__verticeScriptsLoaded) {
+          if (metaPixelId && typeof window.fbq === 'function') {
+            window.fbq('consent', 'grant');
+          }
+          return;
+        }
         window.__verticeScriptsLoaded = true;
         if (gtmId) {
           window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
           appendScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId));
         }
         if (metaPixelId) {
+          if (!window.fbq) {
+            var n = (window.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            });
+            if (!window._fbq) window._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = '2.0';
+            n.queue = [];
+          }
+          window.fbq('consent', 'grant');
+          window.fbq('init', metaPixelId);
+          window.fbq('track', 'PageView');
           appendScript('https://connect.facebook.net/en_US/fbevents.js');
         }
         if (linkedinPartnerId) {
+          window.__verticeLinkedInLoaded = true;
           window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
           window._linkedin_data_partner_ids.push(linkedinPartnerId);
           appendScript('https://snap.licdn.com/li.lms-analytics/insight.min.js');
@@ -136,6 +158,13 @@ const orgLd = {
           analytics_storage: 'denied',
         });
         window.dataLayer.push({ event: 'consent_revoked' });
+        if (typeof window.fbq === 'function') {
+          window.fbq('consent', 'revoke');
+        }
+        if (window.__verticeLinkedInLoaded) {
+          window._linkedin_data_partner_ids = [];
+          try { window.location.reload(); } catch (e) {}
+        }
       };
 
       var savedConsent = null;
@@ -145,8 +174,8 @@ const orgLd = {
       }
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script type="application/ld+json" set:html={serializeJsonLd(orgLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
   </head>
 
   <body>
